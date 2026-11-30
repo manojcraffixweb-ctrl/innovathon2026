@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.*
+dist/
+*.log
+.DS_Store
+.vscode/
+
+# Ignore uploaded files but preserve directory placeholders
+**/uploads/**
+!**/uploads/**/
+!**/uploads/.gitkeep
+!**/uploads/**/.gitkeep
+
+# Exclude local database and pre-deployment backup data
+backend/data/
+**/data/backup*
+
+backups/
+**/backups/*
+!**/backups/.gitkeep
+*.backup.json
+tmp/
+*.tmp
