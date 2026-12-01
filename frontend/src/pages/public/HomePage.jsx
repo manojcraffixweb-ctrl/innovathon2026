@@ -310,7 +310,7 @@ export default function HomePage() {
                 </p>
               </motion.div>
 
-              {/* 3rd Prize Card: 3k */}
+              {/* 3rd Prize Card: 2k */}
               <motion.div
                 variants={scaleInVariant}
                 whileHover={
