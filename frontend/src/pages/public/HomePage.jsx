@@ -306,7 +306,7 @@ export default function HomePage() {
                   {prizes[2]?.position || '3rd Prize'}
                 </h3>
                 <div className="text-2xl sm:text-3xl font-black text-amber-500 mt-2 font-mono">
-                  {prizes[2]?.cash || (prizes[2]?.reward ? prizes[2].reward.split('+')[0].trim() : '₹3,000')}
+                  {prizes[2]?.cash || (prizes[2]?.reward ? prizes[2].reward.split('+')[0].trim() : '₹2,000')}
                 </div>
                 <p className="text-xs text-slate-400 mt-2">
                   {prizes[2]?.reward || '₹2,000 Cash + Trophy + Official Certificates'}
