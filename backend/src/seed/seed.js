@@ -182,7 +182,7 @@ async function seedHackathonSettings() {
           prizes: [
             { position: '1st Prize', reward: '₹10,000 + Grand Trophy + Certificates' },
             { position: '2nd Prize', reward: '₹5,000 + Trophy + Certificates' },
-            { position: '3rd Prize', reward: '₹3,000 + Trophy + Certificates' },
+            { position: '3rd Prize', reward: '₹2,000 + Trophy + Certificates' },
           ],
 
           contactInfo: {

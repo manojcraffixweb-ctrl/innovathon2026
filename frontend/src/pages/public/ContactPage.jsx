@@ -105,8 +105,8 @@ export default function ContactPage() {
               <div>
                 <div className="font-bold text-white">Phone Support</div>
                 <div className="text-xs text-slate-400 mt-1">
-                  <a href={`tel:${contactInfo.phone || '+91 98765 43210'}`} className="hover:text-cyan-400 transition">
-                    {contactInfo.phone || '+91 98765 43210'}
+                  <a href={`tel:${contactInfo.phone || '+91 7200659588'}`} className="hover:text-cyan-400 transition">
+                    {contactInfo.phone || '+91 7200659588'}
                   </a>
                 </div>
               </div>

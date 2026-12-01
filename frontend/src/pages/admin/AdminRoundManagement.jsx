@@ -2482,7 +2482,7 @@ export default function AdminRoundManagement() {
                     >
                       <option value="1st Prize">1st Prize (₹10,000 Champion)</option>
                       <option value="2nd Prize">2nd Prize (₹5,000)</option>
-                      <option value="3rd Prize">3rd Prize (₹3,000)</option>
+                      <option value="3rd Prize">3rd Prize (₹2,000)</option>
                       <option value="Runner Reward">Runner Reward (Balance Teams)</option>
                       <option value="Special Mention">Special Mention / Best Innovation</option>
                     </select>

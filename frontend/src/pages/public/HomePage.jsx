@@ -9,7 +9,7 @@
  * - All other routes & dashboards remain completely isolated and untouched
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, AnimatePresence } from 'framer-motion';
 import {
@@ -53,6 +53,34 @@ export default function HomePage() {
   const { user } = useAuth();
   const [openFaqIndex, setOpenFaqIndex] = useState(null);
   const shouldReduceMotion = useReducedMotion();
+
+  // ── Home countdown follows the Round 1 schedule set in Admin → Settings ──
+  // Before Round 1 opens  -> counts down to the opening time.
+  // While Round 1 is open -> counts down to the submission deadline.
+  const [nowTick, setNowTick] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNowTick(Date.now()), 15000);
+    return () => clearInterval(id);
+  }, []);
+
+  const scheduleCountdown = useMemo(() => {
+    const base = settings?.countdownTarget || {};
+    const es = settings?.eventSchedule || {};
+    const start = es.round1StartDate ? new Date(es.round1StartDate).getTime() : NaN;
+    const endRaw = es.round1EndDate || es.round1Date;
+    const end = endRaw ? new Date(endRaw).getTime() : NaN;
+
+    let title = base.title;
+    let targetDate = base.targetDate;
+    if (!isNaN(start) && nowTick < start) {
+      title = 'Round 1 Opens In';
+      targetDate = new Date(start).toISOString();
+    } else if (!isNaN(end)) {
+      title = 'Round 1 Submissions Close In';
+      targetDate = new Date(end).toISOString();
+    }
+    return { ...base, title, targetDate };
+  }, [settings, nowTick]);
 
   // Initialize Lenis smooth scroll EXCLUSIVELY for the HomePage
   useHomeSmoothScroll();
@@ -340,7 +368,7 @@ export default function HomePage() {
 
           {/* Countdown Timer */}
           <div className="mt-8 flex justify-center">
-            <CountdownTimer countdownTarget={settings?.countdownTarget} />
+            <CountdownTimer countdownTarget={scheduleCountdown} />
           </div>
         </div>
       </section>
