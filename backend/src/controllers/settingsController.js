@@ -1092,7 +1092,15 @@ const updateEventSchedule = asyncHandler(async (req, res) => {
 
   const parseKolkataDate = (val, fieldName) => {
     if (!val) return undefined;
-    const parsed = new Date(val);
+    let input = val;
+    // <input type="datetime-local"> sends "YYYY-MM-DDTHH:mm" with NO timezone.
+    // The server (Render) runs in UTC, so such a string must be pinned to IST
+    // explicitly, otherwise the chosen time shifts by 5h30m.
+    if (typeof input === 'string') {
+      const m = input.trim().match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})(?::(\d{2}))?$/);
+      if (m) input = `${m[1]}T${m[2]}:${m[3] || '00'}+05:30`;
+    }
+    const parsed = new Date(input);
     if (isNaN(parsed.getTime())) {
       const err = new Error(`Invalid date format for ${fieldName}.`);
       err.statusCode = 400;
