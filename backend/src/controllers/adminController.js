@@ -649,7 +649,7 @@ const listSubmissions = asyncHandler(async (req, res) => {
   }
 
   const pageNum = Math.max(1, parseInt(page, 10) || 1);
-  const limitNum = Math.max(1, Math.min(100, parseInt(limit, 10) || 15));
+  const limitNum = Math.max(1, Math.min(500, parseInt(limit, 10) || 15));
   const skip = (pageNum - 1) * limitNum;
 
   const [submissions, total] = await Promise.all([

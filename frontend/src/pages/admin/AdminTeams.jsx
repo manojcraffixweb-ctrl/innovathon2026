@@ -37,7 +37,8 @@ const OFFICIAL_DOMAINS = [
 export default function AdminTeams() {
   const navigate = useNavigate();
   const [teams, setTeams] = useState([]);
-  const [pagination, setPagination] = useState({ page: 1, limit: 15, total: 0, pages: 1 });
+  const [pageSize, setPageSize] = useState(50);
+  const [pagination, setPagination] = useState({ page: 1, limit: 50, total: 0, pages: 1 });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedDomain, setSelectedDomain] = useState('');
@@ -73,18 +74,18 @@ export default function AdminTeams() {
     }
   };
 
-  const fetchTeams = async (page = 1) => {
+  const fetchTeams = async (page = 1, size = pageSize) => {
     setLoading(true);
     try {
       const res = await teamService.getAdminTeams({
         page,
-        limit: 15,
+        limit: size,
         search: search.trim() || undefined,
         domain: selectedDomain || undefined,
       });
       if (res.success) {
         setTeams(res.data.teams || []);
-        setPagination(res.data.pagination || { page: 1, limit: 15, total: 0, pages: 1 });
+        setPagination(res.data.pagination || { page: 1, limit: size, total: 0, pages: 1 });
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to fetch teams');
@@ -201,7 +202,7 @@ export default function AdminTeams() {
           <div>
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Page Teams</p>
             <p className="text-2xl font-extrabold text-cyan-400 mt-0.5">{teams.length}</p>
-            <p className="text-[11px] text-slate-500 mt-0.5">Showing 15 per page</p>
+            <p className="text-[11px] text-slate-500 mt-0.5">Showing {pageSize} per page</p>
           </div>
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold">
             <Layers className="w-5 h-5" />
@@ -379,10 +380,27 @@ export default function AdminTeams() {
         </div>
 
         {/* Pagination Bar */}
-        {pagination.pages > 1 && (
-          <div className="p-4 bg-[#0A0F1D] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        {pagination.total > 0 && (
+          <div className="p-4 bg-[#0A0F1D] border-t border-slate-800 flex flex-wrap gap-3 items-center justify-between text-xs text-slate-400">
             <div>
               Showing page {pagination.page} of {pagination.pages} ({pagination.total} teams)
+            </div>
+            <div className="flex items-center space-x-2">
+              <label htmlFor="teamsPageSize">Rows per page:</label>
+              <select
+                id="teamsPageSize"
+                value={pageSize}
+                onChange={(e) => {
+                  const size = parseInt(e.target.value, 10);
+                  setPageSize(size);
+                  fetchTeams(1, size);
+                }}
+                className="px-2 py-1 rounded-lg bg-[#151E34] border border-slate-700 text-slate-300"
+              >
+                {[15, 25, 50, 100, 500].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
             </div>
             <div className="flex space-x-2">
               <button
