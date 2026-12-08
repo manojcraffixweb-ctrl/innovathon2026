@@ -111,8 +111,8 @@ const getOverviewStats = asyncHandler(async (req, res) => {
  * @access  Auth (Admin)
  */
 const listStudents = asyncHandler(async (req, res) => {
-  const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 10;
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const limit = Math.max(1, Math.min(500, parseInt(req.query.limit, 10) || 10));
   const skip = (page - 1) * limit;
 
   const query = { role: 'student' };
@@ -492,8 +492,8 @@ const getMentorActivity = asyncHandler(async (req, res) => {
  * @access  Auth (Admin)
  */
 const listTeams = asyncHandler(async (req, res) => {
-  const page = parseInt(req.query.page, 10) || 1;
-  const limit = parseInt(req.query.limit, 10) || 10;
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const limit = Math.max(1, Math.min(500, parseInt(req.query.limit, 10) || 10));
   const skip = (page - 1) * limit;
 
   const query = {};

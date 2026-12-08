@@ -70,7 +70,8 @@ const ROUND_TABS = [
 export default function AdminSubmissions() {
   const [activeRound, setActiveRound] = useState(1);
   const [submissions, setSubmissions] = useState([]);
-  const [pagination, setPagination] = useState({ page: 1, limit: 15, total: 0, pages: 1 });
+  const [pageSize, setPageSize] = useState(50);
+  const [pagination, setPagination] = useState({ page: 1, limit: 50, total: 0, pages: 1 });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedDomain, setSelectedDomain] = useState('');
@@ -105,20 +106,20 @@ export default function AdminSubmissions() {
     }
   };
 
-  const fetchSubmissions = async (page = 1) => {
+  const fetchSubmissions = async (page = 1, size = pageSize) => {
     setLoading(true);
     try {
       const res = await submissionService.getAdminSubmissions({
         round: activeRound,
         page,
-        limit: 15,
+        limit: size,
         search: search.trim() || undefined,
         domain: selectedDomain || undefined,
         status: selectedStatus || undefined,
       });
       if (res.success) {
         setSubmissions(res.data.submissions || []);
-        setPagination(res.data.pagination || { page: 1, limit: 15, total: 0, pages: 1 });
+        setPagination(res.data.pagination || { page: 1, limit: size, total: 0, pages: 1 });
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to fetch submissions');
@@ -526,10 +527,27 @@ export default function AdminSubmissions() {
         </div>
 
         {/* Pagination Bar */}
-        {pagination.pages > 1 && (
-          <div className="p-4 bg-[#0A0F1D] border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        {pagination.total > 0 && (
+          <div className="p-4 bg-[#0A0F1D] border-t border-slate-800 flex flex-wrap gap-3 items-center justify-between text-xs text-slate-400">
             <div>
               Showing page {pagination.page} of {pagination.pages} ({pagination.total} submissions)
+            </div>
+            <div className="flex items-center space-x-2">
+              <label htmlFor="subsPageSize">Rows per page:</label>
+              <select
+                id="subsPageSize"
+                value={pageSize}
+                onChange={(e) => {
+                  const size = parseInt(e.target.value, 10);
+                  setPageSize(size);
+                  fetchSubmissions(1, size);
+                }}
+                className="px-2 py-1 rounded-lg bg-[#151E34] border border-slate-700 text-slate-300"
+              >
+                {[15, 25, 50, 100, 500].map((n) => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
+              </select>
             </div>
             <div className="flex space-x-2">
               <button

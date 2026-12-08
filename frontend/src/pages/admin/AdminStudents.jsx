@@ -29,6 +29,7 @@ export default function AdminStudents() {
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [pageSize, setPageSize] = useState(50);
   const [loading, setLoading] = useState(true);
 
   // Filters
@@ -38,10 +39,10 @@ export default function AdminStudents() {
   const [isVerified, setIsVerified] = useState('');
   const [hasTeam, setHasTeam] = useState('');
 
-  const fetchStudents = async (currentPage = page) => {
+  const fetchStudents = async (currentPage = page, size = pageSize) => {
     setLoading(true);
     try {
-      const params = { page: currentPage, limit: 10 };
+      const params = { page: currentPage, limit: size };
       if (search.trim()) params.search = search.trim();
       if (college.trim()) params.college = college.trim();
       if (year) params.year = year;
@@ -373,6 +374,23 @@ export default function AdminStudents() {
             Showing Page <span className="font-bold text-white">{page}</span> of{' '}
             <span className="font-bold text-white">{totalPages}</span> ({total} total registered students)
           </p>
+          <div className="flex items-center gap-2 text-slate-400">
+            <label htmlFor="studentsPageSize">Rows per page:</label>
+            <select
+              id="studentsPageSize"
+              value={pageSize}
+              onChange={(e) => {
+                const size = parseInt(e.target.value, 10);
+                setPageSize(size);
+                fetchStudents(1, size);
+              }}
+              className="px-2 py-1.5 rounded-lg bg-[#151E34] border border-slate-700 text-slate-300"
+            >
+              {[10, 25, 50, 100, 500].map((n) => (
+                <option key={n} value={n}>{n}</option>
+              ))}
+            </select>
+          </div>
           <div className="flex gap-2">
             <button
               onClick={() => fetchStudents(page - 1)}

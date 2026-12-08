@@ -22,3 +22,5 @@ backups/
 *.backup.json
 tmp/
 *.tmp
+# Never commit archives (they can contain .env secrets)
+*.zip

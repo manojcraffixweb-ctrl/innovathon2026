@@ -174,7 +174,7 @@ export default function AdminRoundManagement() {
     try {
       if (activeTab === 'round1') {
         const [subRes, feeRes] = await Promise.all([
-          submissionService.getAllSubmissions({ round: 1, limit: 100 }).catch(() => ({ success: false, data: { submissions: [] } })),
+          submissionService.getAllSubmissions({ round: 1, limit: 500 }).catch(() => ({ success: false, data: { submissions: [] } })),
           paymentService.getRound2Fee().catch(() => ({ data: { round2Fee: 500 } })),
         ]);
         if (subRes.success) {
@@ -220,7 +220,7 @@ export default function AdminRoundManagement() {
         }
       } else if (activeTab === 'round2') {
         const [r2SubRes, feeRes] = await Promise.all([
-          submissionService.getAllSubmissions({ round: 2, limit: 100 }).catch(() => ({ success: false, data: { submissions: [] } })),
+          submissionService.getAllSubmissions({ round: 2, limit: 500 }).catch(() => ({ success: false, data: { submissions: [] } })),
           paymentService.getRound3Fee().catch(() => ({ data: { round3Fee: 1000 } })),
         ]);
         if (r2SubRes.success) {
@@ -232,7 +232,7 @@ export default function AdminRoundManagement() {
       } else if (activeTab === 'round3') {
         const [venueRes, r2Res] = await Promise.all([
           paymentService.getRound3Venue().catch(() => ({ success: false, data: null })),
-          submissionService.getAllSubmissions({ round: 2, limit: 100 }).catch(() => ({ success: false, data: { submissions: [] } })),
+          submissionService.getAllSubmissions({ round: 2, limit: 500 }).catch(() => ({ success: false, data: { submissions: [] } })),
         ]);
         if (venueRes.success && (venueRes.data?.round3Venue || venueRes.data?.settings)) {
           const s = venueRes.data.round3Venue || venueRes.data.settings;

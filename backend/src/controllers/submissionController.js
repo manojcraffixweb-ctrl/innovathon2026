@@ -269,9 +269,11 @@ const submitRound1 = asyncHandler(async (req, res) => {
         err.statusCode = 400;
         throw err;
       }
-      if (txSettings?.round1Deadline && Date.now() > new Date(txSettings.round1Deadline).getTime()) {
+      const txSchedule = txSettings?.eventSchedule || {};
+      const txDeadline = txSchedule.round1EndDate || txSchedule.round1Date || txSettings?.round1Deadline;
+      if (txDeadline && Date.now() > new Date(txDeadline).getTime()) {
         const err = new Error(
-          `Round 1 submission deadline has passed (${new Date(txSettings.round1Deadline).toLocaleString('en-IN')}).`
+          `Round 1 submission deadline has passed (${new Date(txDeadline).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST).`
         );
         err.statusCode = 400;
         throw err;
@@ -516,9 +518,11 @@ const editRound1 = asyncHandler(async (req, res) => {
         err.statusCode = 400;
         throw err;
       }
-      if (txSettings?.round1Deadline && Date.now() > new Date(txSettings.round1Deadline).getTime()) {
+      const txSchedule = txSettings?.eventSchedule || {};
+      const txDeadline = txSchedule.round1EndDate || txSchedule.round1Date || txSettings?.round1Deadline;
+      if (txDeadline && Date.now() > new Date(txDeadline).getTime()) {
         const err = new Error(
-          `Round 1 submission deadline has passed (${new Date(txSettings.round1Deadline).toLocaleString('en-IN')}).`
+          `Round 1 submission deadline has passed (${new Date(txDeadline).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST).`
         );
         err.statusCode = 400;
         throw err;
