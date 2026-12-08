@@ -84,8 +84,17 @@ export default function AdminTeams() {
         domain: selectedDomain || undefined,
       });
       if (res.success) {
-        setTeams(res.data.teams || []);
-        setPagination(res.data.pagination || { page: 1, limit: size, total: 0, pages: 1 });
+        const list = res.data.teams || [];
+        setTeams(list);
+        // Backend returns { total, page, totalPages } (and also a pagination object).
+        setPagination(
+          res.data.pagination || {
+            page: res.data.page || page,
+            limit: size,
+            total: res.data.total ?? list.length,
+            pages: res.data.totalPages || 1,
+          }
+        );
       }
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to fetch teams');

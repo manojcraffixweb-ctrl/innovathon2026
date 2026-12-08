@@ -529,11 +529,13 @@ const listTeams = asyncHandler(async (req, res) => {
     Team.countDocuments(query),
   ]);
 
+  const totalPagesCount = Math.ceil(total / limit) || 1;
   return sendSuccess(res, 'Teams retrieved successfully.', {
     teams,
     total,
     page,
-    totalPages: Math.ceil(total / limit) || 1,
+    totalPages: totalPagesCount,
+    pagination: { page, limit, total, pages: totalPagesCount },
   });
 });
 
